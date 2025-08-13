@@ -16,7 +16,7 @@ export default function HomePage() {
           <p className="mt-4 text-pretty text-muted">
             A unified platform for data, AI, and automation—built for scale, governed for trust, and designed for developers.
           </p>
-          <div className="mt-6 flex items-center justify-center gap-3">
+          <div className="mt-6 flex flex-col md:flex md:flex-row items-center justify-center gap-3">
             <Link href="/products" className="btn btn-primary rounded-xl">
               Explore Products
               <ArrowRight size={16} />
