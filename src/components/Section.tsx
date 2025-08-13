@@ -1,5 +1,3 @@
-// components/Section.tsx
-
 import { cn } from "../../utils";
 
 export function Section({
@@ -19,7 +17,7 @@ export function Section({
     <section className={cn('mb-12 sm:mb-16', className)}>
       <div className="mb-6">
         {kicker ? <span className="chip">{kicker}</span> : null}
-        <h2 className="mt-2 text-3xl font-semibold">{title}</h2>
+        <h2 className="mt-2 text-3xl font-bold font-header">{title}</h2>
         {subtitle ? <p className="mt-2 max-w-2xl text-muted">{subtitle}</p> : null}
       </div>
       {children}

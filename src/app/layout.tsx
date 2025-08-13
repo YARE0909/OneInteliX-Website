@@ -3,6 +3,21 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { Zilla_Slab } from "next/font/google";
+import { Roboto } from "next/font/google";
+
+
+const zilla_slab = Zilla_Slab({
+  variable: "--font-zilla",
+  subsets: ["latin"],
+  weight: "700"
+});
+
+const roboto = Roboto({
+  variable: "--font-roboto",
+  subsets: ["latin"],
+});
+
 
 export const metadata: Metadata = {
   title: 'OneInteliX Ecosystem',
@@ -12,7 +27,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-dvh bg-app text-fg antialiased">
+      <body className={`${zilla_slab.variable} ${roboto.variable} font-main min-h-dvh text-fg antialiased`}>
         <ThemeProvider>
           {/* Background blobs */}
           <div className="relative flex min-h-dvh flex-col">

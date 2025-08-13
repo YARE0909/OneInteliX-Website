@@ -3,22 +3,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  Infinity,
-  LayoutGrid,
-  Layers,
-  HomeIcon,
-  Box,
-  Menu,
-  X,
-} from "lucide-react";
+import { Infinity, Layers, HomeIcon, Box, Menu, X, Phone } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-md">
+    <header className="sticky top-0 z-40 backdrop-blur-xs font-header">
       <div className="container mx-auto max-w-6xl px-4">
         <nav className="mt-4 flex items-center justify-between rounded-2xl glass px-3 py-2">
           {/* Logo */}
@@ -52,9 +44,9 @@ export function Header() {
               </Link>
             </li>
             <li>
-              <Link href="/architecture" className="btn rounded-xl">
-                <LayoutGrid size={16} />
-                Architecture
+              <Link href="/contact" className="btn rounded-xl">
+                <Phone size={16} />
+                Contact
               </Link>
             </li>
           </ul>
@@ -62,19 +54,21 @@ export function Header() {
           {/* Theme toggle + Mobile menu button */}
           <div className="ml-2 flex items-center gap-2">
             <ThemeToggle />
-            <button
-              className="sm:hidden sm:btn p-2"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
+            <div className="sm:hidden">
+              <button
+                className="btn p-2"
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label="Toggle menu"
+              >
+                {menuOpen ? <X size={18} /> : <Menu size={18} />}
+              </button>
+            </div>
           </div>
         </nav>
 
         {/* Mobile nav */}
         {menuOpen && (
-          <div className="sm:hidden mt-2 rounded-2xl glass p-3 space-y-2 animate-fadeIn">
+          <div className="sm:hidden absolute left-4 right-4 mt-2 rounded-2xl glass p-3 space-y-2 animate-fadeIn">
             <Link
               href="/"
               className="flex items-center gap-2 btn w-full"
@@ -100,12 +94,12 @@ export function Header() {
               Products
             </Link>
             <Link
-              href="/architecture"
+              href="/contact"
               className="flex items-center gap-2 btn w-full"
               onClick={() => setMenuOpen(false)}
             >
-              <LayoutGrid size={16} />
-              Architecture
+              <Phone size={16} />
+              Contact
             </Link>
           </div>
         )}

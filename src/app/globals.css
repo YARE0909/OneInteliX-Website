@@ -1,9 +1,6 @@
-/* app/global.css */
-
 /* Tailwind v4 CSS-first setup */
 @import "tailwindcss";
 
-/* Force browser to respect theme toggle for light-dark() */
 :root[data-theme="light"] {
   color-scheme: light;
 }
@@ -11,7 +8,6 @@
   color-scheme: dark;
 }
 
-/* Theme tokens and semantic aliases */
 @theme {
   /* Brand core */
   --color-brand-50: #f5f7ff;
@@ -19,42 +15,36 @@
   --color-brand-200: #cfd7ff;
   --color-brand-300: #aab9ff;
   --color-brand-400: #7f92ff;
-  --color-brand-500: #5a6dff; /* primary */
+  --color-brand-500: #5a6dff;
   --color-brand-600: #3d4df5;
   --color-brand-700: #2f3acc;
   --color-brand-800: #2530a3;
   --color-brand-900: #1f297f;
 
-  /* Glass neutrals */
   --color-bg: light-dark(#ffffff, #0a0a0a);
   --color-surface: light-dark(#ffffff, #0b0c10);
   --color-surface-2: light-dark(#f7f8fa, #0e1116);
   --color-fg: light-dark(#0b0d12, #e8ecf2);
   --color-muted: light-dark(#4b5563, #9aa4b2);
 
-  /* Accents */
   --color-accent-1: #7c3aed;
   --color-accent-2: #06b6d4;
   --color-accent-3: #22c55e;
   --color-accent-4: #f59e0b;
   --color-hot-pink: #ff4d9d;
 
-  /* Radii */
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-xl: 28px;
 
-  /* Shadows */
   --shadow-glass: 0 1px 0 rgba(255 255 255 / 0.15) inset,
     0 0 1px rgba(255 255 255 / 0.3) inset, 0 8px 40px rgba(0 0 0 / 0.35);
   --shadow-ring: 0 0 0 1px rgba(255 255 255 / 0.12) inset,
     0 0 0 1px rgba(0 0 0 / 0.4);
-
   /* Borders */
   --border-contrast: color-mix(in oklab, var(--color-fg) 12%, transparent);
 
-  /* Gradients */
   --grad-brand: linear-gradient(
     135deg,
     var(--color-brand-500),
@@ -70,18 +60,20 @@
     #7c3aed80
   );
 
-  /* Animation timing */
   --anim-slow: 28s;
   --anim-slower: 36s;
   --anim-slowest: 44s;
   --easing-liquid: cubic-bezier(0.45, 0.05, 0.25, 0.95);
 }
 
-/* Dark mode via data-theme on html */
+@theme inline {
+  --font-header: var(--font-zilla);
+  --font-main: var(--font-roboto);
+}
+
 @custom-variant dark (&:where([data-theme="dark"] *));
 @custom-variant light (&:where([data-theme="light"] *));
 
-/* Base typography and container */
 @layer base {
   html,
   body {
@@ -96,37 +88,11 @@
   }
 }
 
-/* Utilities */
 @layer utilities {
-  .bg-app {
-    background: radial-gradient(
-        1200px 800px at 10% -10%,
-        rgba(124, 58, 237, 0.12),
-        transparent 60%
-      ),
-      radial-gradient(
-        1000px 600px at 110% 10%,
-        rgba(6, 182, 212, 0.1),
-        transparent 60%
-      ),
-      radial-gradient(
-        900px 600px at -10% 110%,
-        rgba(34, 197, 94, 0.1),
-        transparent 50%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.02),
-        rgba(255, 255, 255, 0) 30%
-      ),
-      var(--color-bg);
-  }
-
-  /* Glass effects */
   .glass {
     background: color-mix(in oklab, var(--color-surface) 60%, transparent);
-    -webkit-backdrop-filter: saturate(160%) blur(16px);
-    backdrop-filter: saturate(160%) blur(16px);
+    -webkit-backdrop-filter: saturate(160%) blur(4px);
+    backdrop-filter: saturate(160%) blur(4px);
     border: 1px solid
       color-mix(in oklab, var(--color-surface) 80%, var(--border-contrast));
     box-shadow: var(--shadow-glass);
@@ -134,19 +100,18 @@
 
   .glass-strong {
     background: color-mix(in oklab, var(--color-surface) 80%, transparent);
-    -webkit-backdrop-filter: saturate(180%) blur(18px);
-    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(8px);
+    backdrop-filter: saturate(180%) blur(8px);
     border: 1px solid
       color-mix(in oklab, var(--color-surface) 85%, var(--border-contrast));
     box-shadow: var(--shadow-glass);
   }
 
-  /* Buttons */
   .btn {
-    @apply inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition;
+    @apply inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition duration-500 cursor-pointer;
     background: color-mix(in oklab, var(--color-surface) 60%, transparent);
-    -webkit-backdrop-filter: saturate(160%) blur(16px);
-    backdrop-filter: saturate(160%) blur(16px);
+    -webkit-backdrop-filter: saturate(160%) blur(4px);
+    backdrop-filter: saturate(160%) blur(4px);
     border: 1px solid
       color-mix(in oklab, var(--color-surface) 80%, var(--border-contrast));
     box-shadow: var(--shadow-glass);
@@ -167,19 +132,17 @@
     filter: brightness(1.05);
   }
 
-  /* Chips */
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-extrabold;
+    @apply inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-extrabold font-header;
     background: color-mix(in oklab, var(--color-surface) 60%, transparent);
-    -webkit-backdrop-filter: saturate(160%) blur(16px);
-    backdrop-filter: saturate(160%) blur(16px);
+    -webkit-backdrop-filter: saturate(160%) blur(4px);
+    backdrop-filter: saturate(160%) blur(4px);
     border: 1px solid
       color-mix(in oklab, var(--color-surface) 80%, var(--border-contrast));
     box-shadow: var(--shadow-glass);
   }
 }
 
-/* Prose styles */
 .prose h1 {
   @apply text-4xl/tight font-semibold;
 }
@@ -190,7 +153,6 @@
   @apply text-base text-muted mt-4;
 }
 
-/* Color alias utilities */
 .text-fg {
   color: var(--color-fg);
 }
@@ -201,7 +163,6 @@
   background-color: var(--color-bg);
 }
 
-/* Fluid Gradient Blobs */
 .bg-liquid-blob {
   position: absolute;
   width: 600px;
@@ -247,15 +208,18 @@
   animation-delay: 16s;
 }
 
-/* Grid Mask Layer */
 .bg-grid-mask {
   position: absolute;
   inset: 0;
   background-image: linear-gradient(
-      rgba(255, 255, 255, 0.03) 1px,
+      var(--grid-line-color-1) 1px,
       transparent 1px
     ),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(
+      90deg,
+      var(--grid-line-color-2) 1px,
+      transparent 1px
+    );
   background-size: 40px 40px;
   mask-image: radial-gradient(
     circle at center,
@@ -264,12 +228,23 @@
   );
   -webkit-mask-image: radial-gradient(
     circle at center,
-    rgba(0, 0, 0, 0.6),
+    rgba(0, 0, 0, 0.4),
     transparent 70%
   );
 }
 
-/* Animations */
+/* Theme-aware grid line colors */
+:root[data-theme="light"] {
+  --grid-line-color-1: rgba(0, 0, 0, 0.2); /* Slightly visible on light bg */
+  --grid-line-color-2: rgba(0, 0, 0, 0.12);
+}
+
+:root[data-theme="dark"] {
+  --grid-line-color-1: rgba(255, 255, 255, 0.2); /* Stronger on dark bg */
+  --grid-line-color-2: rgba(255, 255, 255, 0.12);
+}
+
+
 @keyframes blobFloat {
   0% {
     transform: translate(0, 0) scale(1);
@@ -285,7 +260,6 @@
   }
 }
 
-/* Prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   .bg-liquid-blob {
     filter: blur(40px);
