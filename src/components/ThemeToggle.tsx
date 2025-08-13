@@ -1,34 +1,27 @@
-// components/ThemeToggle.tsx
 'use client';
 
-import { Moon, Sun } from 'lucide-react';
+import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
-
-function getInitialTheme(): 'light' | 'dark' {
-  if (typeof window === 'undefined') return 'dark';
-  const stored = localStorage.getItem('theme');
-  if (stored === 'light' || stored === 'dark') return stored as 'light' | 'dark';
-  // default dark
-  return 'dark';
-}
+import { Sun, Moon } from 'lucide-react';
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    const html = document.documentElement;
-    html.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-  }, [theme]);
+  // Avoid hydration mismatch
+  useEffect(() => setMounted(true), []);
+
+  if (!mounted) return null;
+
+  const isDark = theme === 'dark';
 
   return (
     <button
-      aria-label="Toggle theme"
-      className="btn glass rounded-xl"
-      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      className="btn"
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
     >
-      {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-      <span className="hidden sm:inline">{theme === 'dark' ? 'Light' : 'Dark'} mode</span>
+      {isDark ? <Moon size={16} /> : <Sun size={16} />}
+      {isDark ? 'Dark' : 'Light'}
     </button>
   );
 }
