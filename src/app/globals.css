@@ -42,7 +42,6 @@
     0 0 1px rgba(255 255 255 / 0.3) inset, 0 8px 40px rgba(0 0 0 / 0.35);
   --shadow-ring: 0 0 0 1px rgba(255 255 255 / 0.12) inset,
     0 0 0 1px rgba(0 0 0 / 0.4);
-  /* Borders */
   --border-contrast: color-mix(in oklab, var(--color-fg) 12%, transparent);
 
   --grad-brand: linear-gradient(
@@ -51,7 +50,7 @@
     var(--color-accent-2)
   );
   --grad-holo: conic-gradient(
-    from 180deg at 50% 50%,
+    from 260deg at 50% 50%,
     #7c3aed80,
     #22c55e80,
     #06b6d480,
