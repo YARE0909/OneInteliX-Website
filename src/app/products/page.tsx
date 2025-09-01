@@ -19,84 +19,68 @@ import {
 
 const products = [
   {
-    icon: LayoutDashboard,
-    name: "Management Hub",
-    blurb:
-      "Central console for real-time visibility, cross-suite analytics, workflow orchestration, role-based access, and automated policy enforcement.",
-    connects:
-      "Keeps all suites connected; synchronizes data, applies policies, and routes tasks seamlessly between teams.",
-  },
-  {
-    icon: BriefcaseBusiness,
-    name: "Career Suite",
-    blurb:
-      "End-to-end placement and recruiter collaboration managed by your career services team — including drives, interview logistics, alumni engagement, and mentorship.",
-    connects:
-      "Shares student readiness signals with Student Life and Mentorship; pushes placement results to Analytics; schedules interviews via Operations.",
-  },
-  {
     icon: GraduationCap,
-    name: "Student Life Suite",
+    name: "StudentX",
     blurb:
-      "Student profiles, lifecycle tracking, attendance follow-ups, wellbeing support, and academic records with participation analytics.",
+      "Unified student portal combining attendance, marks, course materials, performance tracking, hostel booking, event management, and placement support with AI-powered personalized recommendations.",
     connects:
-      "Feeds progress indicators to Analytics; sends automated nudges via Communication; informs Career matching and Mentorship planning.",
+      "Feeds real-time student progress to Analytics; coordinates hostel booking and placement via Operations; communicates alerts through the Communication Suite.",
   },
   {
     icon: UserRoundCheck,
-    name: "Faculty & Mentorship Suite",
+    name: "FacultyX",
     blurb:
-      "Faculty profiles, class scheduling, teaching resources, performance tracking, mentorship assignments, and feedback management.",
+      "Comprehensive faculty and staff platform for course management, student tracking, grading, workload scheduling, and research collaboration enhanced by AI-powered analytics.",
     connects:
-      "Mentorship sessions enrich Student Life records; risk cases escalate through Communication; results appear in Analytics.",
+      "Shares student performance data with StudentX and Analytics; manages course delivery schedules through Operations; escalates mentorship and engagement alerts via Communication.",
+  },
+  {
+    icon: UserRoundCheck,
+    name: "ParentX",
+    blurb:
+      "Real-time parent engagement portal delivering academic progress, attendance updates, notifications, direct communication with faculty, and AI-powered predictive insights.",
+    connects:
+      "Receives child progress information from StudentX; sends curated notifications via Communication; integrates calendar events with Operations.",
   },
   {
     icon: MessageSquare,
-    name: "Communication Suite",
+    name: "CommX",
     blurb:
-      "Multi-channel notifications, alerts, messaging, AI FAQs, ticketing, and escalation — embedded into every suite.",
+      "Centralized communication hub with AI-moderated chat, group forums, announcements, video conferencing, and searchable knowledge base across all OneUniX products.",
     connects:
-      "Listens for events from all suites to deliver targeted messages; archives for Compliance; surfaces in the Hub.",
-  },
-  {
-    icon: BarChart3,
-    name: "Analytics & Insights Suite",
-    blurb:
-      "Cross-suite dashboards, KPI tracking, trend analysis, and tailored insights for leadership and stakeholders.",
-    connects:
-      "Consumes normalized data from every suite; shares insights and alerts back with the Hub and Communication.",
-  },
-  {
-    icon: CalendarCheck2,
-    name: "Operations Suite",
-    blurb:
-      "Room/resource booking, events and interview scheduling, online exams, and anti-malpractice controls.",
-    connects:
-      "Coordinates interviews for Career; allocates rooms for Student Life; logs exam results to Compliance and Analytics.",
-  },
-  {
-    icon: Shield,
-    name: "Compliance & Security Suite",
-    blurb:
-      "Institution-wide data privacy, access control, audit logging, secure communication, and regulatory alignment.",
-    connects:
-      "Applies consistent policy-as-code across suites; centralizes consent, retention, and access reviews in the Hub.",
-  },
-  {
-    icon: Wallet,
-    name: "Financial Suite",
-    blurb:
-      "Fee collections, scholarships and aid, reimbursements, and transparent financial reporting.",
-    connects:
-      "Uses verified student records from Student Life; sends disbursement updates to Communication; rolls data into Analytics.",
+      "Facilitates communication between all suites; delivers targeted notifications and alerts; archives communications for compliance and audit.",
   },
   {
     icon: BookOpen,
-    name: "Learning & Extracurricular Suite",
+    name: "LearnX",
     blurb:
-      "Library resources, campus events, clubs, competitions, research projects, and grant administration.",
+      "AI-enhanced Learning Management System offering adaptive learning paths, content recommendations, automated assessments, and virtual tutoring accessible seamlessly by students and faculty.",
     connects:
-      "Shares student participation and achievements with Analytics and Career; schedules via Operations.",
+      "Integrates course content and assignments with StudentX and FacultyX; engagement analytics feed into InsightX; schedules sync with Operations.",
+  },
+  {
+    icon: LayoutDashboard,
+    name: "HostelX",
+    blurb:
+      "Optimized hostel and facility management including room allocation, maintenance tracking, visitor logs, and mess management powered by AI predictive analytics.",
+    connects:
+      "Shares booking data with StudentX and Operations; maintenance alerts route through Communication; resource utilization reports feed into InsightX.",
+  },
+  {
+    icon: BriefcaseBusiness,
+    name: "CareerX",
+    blurb:
+      "Smart placement and career services platform with AI-driven job matching, interview scheduling, resume optimization, and recruitment analytics to maximize student opportunities.",
+    connects:
+      "Collaborates with StudentX for readiness data; schedules interviews via Operations; placement outcomes feed InsightX and Communication.",
+  },
+  {
+    icon: Wallet,
+    name: "AdminX",
+    blurb:
+      "Central administrative and financial suite handling fee collections, payroll, budgeting, procurement, compliance, and HR with AI-assisted automation and fraud detection.",
+    connects:
+      "Receives student financial data from StudentX; sends notifications via Communication; feeds finance and HR analytics to InsightX.",
   },
 ];
 
@@ -105,34 +89,60 @@ export default function ProductsPage() {
     <>
       <Section
         kicker="Products"
-        title="Explore the OneInteliX Ecosystem"
-        subtitle="One core Management Hub with nine integrated suites—adopt incrementally or deploy end‑to‑end."
+        title="Explore the OneUniX Ecosystem"
+        subtitle="One core Management Hub with nine integrated suites—adopt incrementally or deploy end-to-end."
+        className="flex flex-col gap-4"
       >
         <GlassCard>
           <div className="flex items-start gap-3">
             <Network className="mt-1 h-6 w-6 text-brand-400 shrink-0" />
             <div>
-              <h3 className="text-2xl font-semibold font-header">How the ecosystem works</h3>
+              <h3 className="text-2xl font-semibold font-header">
+                How the ecosystem works
+              </h3>
               <p className="mt-1 text-muted">
                 The Management Hub is the central nerve center, standardizing
-                data, enforcing policies, and orchestrating workflows across
-                all suites. Each suite is a single, feature-rich product for
-                its operational area, exchanging events and metrics via the
-                Hub. Analytics produces insights, Communication delivers
-                messages, Compliance enforces governance, and Operations keeps
-                everything on schedule.
+                data, enforcing policies, and orchestrating workflows across all
+                suites. Each suite is a single, feature-rich product for its
+                operational area, exchanging events and metrics via the Hub.
+                Analytics produces insights, Communication delivers messages,
+                Compliance enforces governance, and Operations keeps everything
+                on schedule.
               </p>
             </div>
           </div>
         </GlassCard>
+        <GlassCard>
+          <div className="flex items-start gap-3">
+            <BarChart3 className="mt-1 h-7 w-7 text-brand-400 shrink-0" />
+            <div className="flex flex-col">
+              <h3 className="text-2xl font-semibold font-header">InsightX</h3>
+              <p className="mt-1 text-muted">
+                Unified AI-powered analytics and business intelligence platform
+                delivering dynamic dashboards, predictive models, sentiment
+                analysis, and actionable insights for decision-makers.
+              </p>
+              <div className="mt-3 pt-3 border-t border-muted/30 flex items-start gap-2">
+                <ArrowRightLeft className="h-4 w-4 text-brand-400 mt-0.5 shrink-0" />
+                <p className="text-sm text-muted">
+                  Aggregates data from all other suites; shares insights and
+                  alerts with Management Hub and Communication; supports AI
+                  model training and governance.
+                </p>
+              </div>
+            </div>
+          </div>
+        </GlassCard>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {products.map((p) => (
             <GlassCard key={p.name}>
               <div className="flex items-start gap-3">
                 <p.icon className="mt-1 h-7 w-7 text-brand-400 shrink-0" />
                 <div className="flex flex-col">
-                  <h3 className="text-2xl font-semibold font-header">{p.name}</h3>
+                  <h3 className="text-2xl font-semibold font-header">
+                    {p.name}
+                  </h3>
                   <p className="mt-1 text-muted">{p.blurb}</p>
                   <div className="mt-3 pt-3 border-t border-muted/30 flex items-start gap-2">
                     <ArrowRightLeft className="h-4 w-4 text-brand-400 mt-0.5 shrink-0" />

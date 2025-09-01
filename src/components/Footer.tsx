@@ -7,7 +7,7 @@ export function Footer() {
       <div className="container mx-auto max-w-6xl px-4 py-6">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-sm text-muted">
-            © {new Date().getFullYear()} OneInteliX. All rights reserved.
+            © {new Date().getFullYear()} OneUniX. All rights reserved.
           </p>
           <div className="flex items-center gap-2">
             <a className="btn rounded-xl" href="#">

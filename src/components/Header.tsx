@@ -19,7 +19,7 @@ export function Header() {
               <Infinity size={18} />
             </span>
             <span className="text-sm font-semibold tracking-wide">
-              OneInteliX
+              OneUniX
             </span>
           </Link>
 

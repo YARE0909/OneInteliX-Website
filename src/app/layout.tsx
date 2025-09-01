@@ -20,8 +20,8 @@ const roboto = Roboto({
 
 
 export const metadata: Metadata = {
-  title: 'OneInteliX Ecosystem',
-  description: 'Discover the OneInteliX Ecosystem: products, platform architecture, and vision.',
+  title: 'OneUniX Ecosystem',
+  description: 'Discover the OneUniX Ecosystem: products, platform architecture, and vision.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

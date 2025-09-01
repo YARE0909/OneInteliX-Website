@@ -20,13 +20,13 @@ export default function HomePage() {
       <section className="mb-12 sm:mb-16">
         <div className="mx-auto max-w-3xl text-center">
           <span className="chip whitespace-nowrap">
-            OneInteliX University Management Ecosystem
+            OneUniX University Management Ecosystem
           </span>
           <h1 className="mt-3 text-balance text-4xl font-semibold sm:text-5xl font-header">
             Intelligence Orchestrated
           </h1>
           <p className="mt-4 text-pretty text-muted">
-            A unified, university ecosystem with the OneInteliX Management Hub
+            A unified, university ecosystem with the OneUniX Management Hub
             at the core—providing real-time visibility, cross-suite analytics,
             workflow orchestration, role-based access, automation, and
             compliance.
@@ -65,7 +65,7 @@ export default function HomePage() {
       </section>
 
       <Section
-        kicker="Why OneInteliX"
+        kicker="Why OneUniX"
         title="Built for clarity, scale, and empathy"
         subtitle="A cohesive, flexible platform that unifies operations and supports every stakeholder with management-grade control."
       >

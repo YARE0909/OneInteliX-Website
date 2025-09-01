@@ -46,7 +46,7 @@ export default function ContactPage() {
     <>
       <Section
         kicker="Contact"
-        title="Get in touch with OneInteliX"
+        title="Get in touch with OneUniX"
         subtitle="Have a question about the Management Hub or any suite? Reach out and the team will respond promptly."
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
